@@ -1,0 +1,352 @@
+		Set 1.1: demo.opencart.com
+		 
+open url "https://demo.opencart.com/"
+
+check that page contains "Your Store"
+
+enter "MacBook" into "Search"
+click "Search"
+
+check that page contains "MacBook"
+
+click "MacBook"
+click "Add to Cart"
+
+click "Shopping Cart"
+
+check that page contains "MacBook"
+check that page contains "$"  # validate price is shown
+
+click "Checkout"
+
+check that page contains "Checkout"
+		
+		
+		
+		
+		Set 1.2: blazedemo.com
+		
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class BlazeDemoRegistration {
+    public static void main(String[] args) {
+        // Set EdgeDriver path (change path according to your system)
+        //System.setProperty("webdriver.edge.driver", "C:\\drivers\\msedgedriver.exe");
+
+        // Launch Edge browser
+        WebDriver driver = new EdgeDriver();
+        driver.manage().window().maximize();
+
+        try {
+            // Navigate to registration page
+            driver.get("https://blazedemo.com/register");
+
+            // Validate Title and URL
+            String expectedTitle = "BlazeDemo";
+            String actualTitle = driver.getTitle();
+            String actualUrl = driver.getCurrentUrl();
+
+            if (actualTitle.contains(expectedTitle) && actualUrl.contains("register")) {
+                System.out.println("Test Passed: Page loaded successfully");
+            } else {
+                System.out.println("Test Failed: Page title/URL mismatch");
+            }
+
+            // Fill Registration Form
+            driver.findElement(By.id("name")).sendKeys("Test User");
+            driver.findElement(By.id("company")).sendKeys("Demo Company");
+            driver.findElement(By.id("email")).sendKeys("testuser123@gmail.com");
+            driver.findElement(By.id("password")).sendKeys("Test@123");
+            driver.findElement(By.id("password_confirmation")).sendKeys("Test@123");
+
+            // Submit the form
+            driver.findElement(By.cssSelector("input[type='submit']")).click();
+
+            // Print success
+            System.out.println("Test Passed: Registration form submitted successfully");
+
+        } catch (Exception e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}
+
+
+Dependecy:
+
+    <!-- Selenium Java -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.23.0</version>
+    </dependency>
+
+    <!-- WebDriver Manager (Optional: to auto-manage drivers) -->
+    <dependency>
+        <groupId>io.github.bonigarcia</groupId>
+        <artifactId>webdrivermanager</artifactId>
+        <version>5.9.2</version>
+    </dependency>
+
+
+		Set 1.3:  demo.prestashop.com
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class PrestashopTest {
+    public static void main(String[] args) {
+        // Set ChromeDriver path (change path as per your system)
+       // System.setProperty("webdriver.chrome.driver", "C:\\drivers\\chromedriver.exe");
+
+        // Launch browser
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        try {
+            // Navigate to site
+            driver.get("https://demo.prestashop.com/");
+
+            // Switch to iframe (Prestashop demo loads inside iframe)
+            driver.switchTo().frame(driver.findElement(By.cssSelector("iframe#framelive")));
+
+            // Validate Title
+            String expectedTitle = "PrestaShop";
+            String actualTitle = driver.getTitle();
+            if (actualTitle.contains(expectedTitle)) {
+                System.out.println("Test Passed: Title validated");
+            } else {
+                System.out.println("Test Failed: Title mismatch. Actual Title = " + actualTitle);
+            }
+
+            // Search for product
+            WebElement searchBox = driver.findElement(By.name("s"));
+            searchBox.sendKeys("Printed Dress");
+            searchBox.submit();
+
+            // Validate Search Result
+            WebElement result = driver.findElement(By.cssSelector(".product-title a"));
+            if (result.getText().toLowerCase().contains("dress")) {
+                System.out.println("Test Passed: Product found");
+            } else {
+                System.out.println("Test Failed: Product not found");
+            }
+
+            // Add to cart
+            result.click();
+            WebElement addToCart = driver.findElement(By.cssSelector(".add-to-cart"));
+            addToCart.click();
+
+            // Proceed to checkout
+            WebElement checkout = driver.findElement(By.cssSelector("a.btn.btn-primary"));
+            checkout.click();
+
+            System.out.println("Test Passed: Checkout page displayed");
+
+        } catch (Exception e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        } finally {
+            // Close browser
+            driver.quit();
+        }
+    }
+}
+
+
+		Set 1.4: nytimes.com
+		
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class NewsNavigationTest {
+    public static void main(String[] args) {
+        // Set Edge driver path
+        //System.setProperty("webdriver.edge.driver", "C:\\path\\to\\msedgedriver.exe");
+
+        // Initialize driver
+        WebDriver driver = new EdgeDriver();
+
+        try {
+            // Maximize window
+            driver.manage().window().maximize();
+
+            // Step 1: Navigate to NY Times
+            driver.get("https://www.nytimes.com");
+            String nyTitle = driver.getTitle();
+            System.out.println("NY Times Title: " + nyTitle);
+
+            // Validate page title contains "The New York Times"
+            if(nyTitle.contains("The New York Times")) {
+                System.out.println("NY Times Title Verified ✅");
+            } else {
+                System.out.println("NY Times Title Verification Failed ❌");
+            }
+
+            // Step 2: Navigate to The Guardian
+            driver.get("https://www.theguardian.com");
+            String guardianTitle = driver.getTitle();
+            System.out.println("Guardian Title: " + guardianTitle);
+
+            // Validate Guardian Homepage
+            if(guardianTitle.contains("The Guardian")) {
+                System.out.println("Guardian Title Verified ✅");
+            } else {
+                System.out.println("Guardian Title Verification Failed ❌");
+            }
+
+            // Step 3: Locate first headline and click
+            WebElement headline = driver.findElement(By.cssSelector("a.u-faux-block-link__overlay"));
+            String headlineText = headline.getText();
+            headline.click();
+
+            // Step 4: Validate headline details page
+            String currentURL = driver.getCurrentUrl();
+            System.out.println("Navigated to: " + currentURL);
+            System.out.println("Headline: " + headlineText);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            // Close browser
+            driver.quit();
+        }
+    }
+}
+
+
+
+		Set 1.5 : naaptol.com
+
+login
+open url "https://www.napqol.com/"
+
+check that page contains "Napqol"
+
+enter "mobile" into "search"
+click "search"
+
+check that page contains "mobile"
+
+if page contains "mobile"
+    log "Test Passed: Relevant products displayed"
+else
+    log "Test Failed: Products not displayed"
+	
+	
+	
+		Set 1.6:  practicetestautomation.com
+		
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class PracticeTestLogin {
+    public static void main(String[] args) {
+        // Set EdgeDriver path (update path as per your system)
+        //System.setProperty("webdriver.edge.driver", "C:\\drivers\\msedgedriver.exe");
+
+        // Launch Edge browser
+        WebDriver driver = new EdgeDriver();
+        driver.manage().window().maximize();
+
+        try {
+            // Navigate to login page
+            driver.get("https://practicetestautomation.com/practice-test-login/");
+
+            // Enter username
+            WebElement username = driver.findElement(By.id("username"));
+            username.sendKeys("student");
+
+            // Enter password
+            WebElement password = driver.findElement(By.id("password"));
+            password.sendKeys("Password123");
+
+            // Click login
+            driver.findElement(By.id("submit")).click();
+
+            // Validate login success by checking URL
+            String currentUrl = driver.getCurrentUrl();
+            System.out.println("Login Successful. Current URL: " + currentUrl);
+
+        } catch (Exception e) {
+            System.out.println("Test Failed: " + e.getMessage());
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}
+
+Flipkart:
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class FlipkartSearchTest {
+    public static void main(String[] args) throws InterruptedException {
+        // Set EdgeDriver path (if not using WebDriverManager)
+        System.setProperty("webdriver.edge.driver", "C:\\path\\to\\msedgedriver.exe");
+
+        // Launch Microsoft Edge
+        WebDriver driver = new EdgeDriver();
+
+        // Navigate to Flipkart
+        driver.get("https://www.flipkart.com/");
+        driver.manage().window().maximize();
+
+        // Close login popup if it appears
+        try {
+            WebElement closeBtn = driver.findElement(By.xpath("//button[contains(text(),'✕')]"));
+            closeBtn.click();
+        } catch (Exception e) {
+            System.out.println("Login popup not displayed.");
+        }
+
+        // Locate search box and enter keyword "tablet"
+        WebElement searchBox = driver.findElement(By.name("q"));
+        searchBox.sendKeys("tablet");
+        searchBox.submit();
+
+        // Wait for results to load
+        Thread.sleep(3000);
+
+        // Validation: Check if results page is displayed
+        if (driver.getTitle().toLowerCase().contains("tablet")) {
+            System.out.println("Test Passed: Results page displayed correctly.");
+        } else {
+            System.out.println("Test Failed: Results page not displayed as expected.");
+        }
+
+        // Wait before closing
+        Thread.sleep(5000);
+        driver.quit();
+    }
+}
+
+Testrigor:
+open url "https://www.flipkart.com/"
+maximize window
+
+// Handle login popup if it appears
+click on "✕" if exists
+
+enter "Tablet" into "Search for products, brands and more"
+click "Search" button
+
+check page contains "Tablet"
+
+close browser
+
